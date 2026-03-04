@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidrios y Aluminios Dany</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(180deg,#0b1220 0%, #0f172a 50%, #0b1220 100%);
+color:#f5f7fa;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(25px);
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:2000;
+border-bottom:1px solid rgba(0,0,0,0.05);
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+header h1{
+font-size:1.2rem;
+font-weight:600;
+color:#0f172a;
+}
+
+nav a{
+margin-left:25px;
+text-decoration:none;
+color:#475569;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#0a84ff;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:#ffffff;
+padding-top:80px;
+}
+
+.hero h2{
+font-size:3rem;
+margin-bottom:20px;
+color:#0f172a;
+}
+
+.hero p{
+font-size:1.2rem;
+color:#64748b;
+}
+
+/* GALERÍA */
+.gallery{
+padding:120px 20px;
+text-align:center;
+background:linear-gradient(180deg,#0f172a,#0b1220);
+}
+
+.gallery h2{
+font-size:2.5rem;
+margin-bottom:50px;
+color:#ffffff;
+}
+
+.album-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+max-width:1200px;
+margin:auto;
+}
+
+.album{
+position:relative;
+overflow:hidden;
+border-radius:30px;
+cursor:pointer;
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 15px 35px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.album:hover{
+transform:translateY(-6px);
+box-shadow:0 25px 45px rgba(0,0,0,0.6),
+0 0 25px rgba(10,132,255,0.3);
+}
+
+.album img{
+width:100%;
+height:280px;
+object-fit:cover;
+transition:0.6s;
+}
+
+.album:hover img{
+transform:scale(1.08);
+}
+
+.album span{
+position:absolute;
+bottom:20px;
+left:20px;
+color:white;
+font-size:1.3rem;
+font-weight:600;
+text-shadow:0 4px 20px rgba(10,132,255,0.6);
+}
+
+/* CONTACTO */
+.contact{
+padding:120px 20px;
+text-align:center;
+background:#ffffff;
+}
+
+.contact h2{
+color:#0f172a;
+margin-bottom:40px;
+}
+
+.contact form{
+max-width:600px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.contact input,
+.contact textarea{
+padding:16px;
+border-radius:18px;
+border:1px solid #e2e8f0;
+font-size:1rem;
+background:#f8fafc;
+}
+
+.contact button{
+padding:16px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#0a84ff,#0066cc);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(10,132,255,0.3);
+}
+
+.contact button:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 35px rgba(10,132,255,0.5);
+}
+
+/* UBICACIÓN */
+.ubicacion{
+padding:120px 20px;
+display:flex;
+justify-content:center;
+background:linear-gradient(180deg,#0b1220,#0f172a);
+}
+
+.glass-card{
+width:100%;
+max-width:1100px;
+padding:50px 30px;
+border-radius:35px;
+background:rgba(255,255,255,0.07);
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 30px 60px rgba(0,0,0,0.6);
+text-align:center;
+color:#ffffff;
+}
+
+.map-wrapper{
+position:relative;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+.map-wrapper iframe{
+width:100%;
+height:450px;
+border:0;
+}
+
+.btn-directions{
+position:absolute;
+bottom:20px;
+right:20px;
+background:linear-gradient(135deg,#0a84ff,#0066cc);
+color:white;
+padding:12px 20px;
+border-radius:30px;
+text-decoration:none;
+font-weight:500;
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+background:linear-gradient(145deg,#0a84ff,#0066cc);
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 10px 30px rgba(10,132,255,0.4);
+z-index:4000;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero{
+height:auto;
+padding:140px 20px 80px;
+}
+.hero h2{font-size:2rem;}
+.album img{height:220px;}
+.map-wrapper iframe{height:300px;}
+header{padding:15px 20px;}
+}
+
+/* ===== ANIMACIONES CORPORATIVAS ===== */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:all 1s cubic-bezier(.2,.65,.3,1);
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Hero animación inicial */
+.hero h2,
+.hero p{
+opacity:0;
+transform:translateY(30px);
+animation:fadeUp 1s ease forwards;
+}
+
+.hero p{
+animation-delay:0.3s;
+}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Hover premium más suave */
+.album{
+transition:all .5s cubic-bezier(.2,.65,.3,1);
+}
+
+.glass-card{
+transition:all .6s cubic-bezier(.2,.65,.3,1);
+}
+
+/* Micro profundidad */
+section{
+position:relative;
+z-index:1;
+}
+
+section::before{
+content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(circle at 20% 20%, rgba(10,132,255,0.05), transparent 60%);
+pointer-events:none;
+z-index:-1;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>Vidrios y Aluminios Dany</h1>
+<nav>
+<a href="#galeria">Galería</a>
+<a href="#contacto">Contacto</a>
+<a href="#ubicacion">Ubicación</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Diseños Premium en Vidrio y Aluminio</h2>
+<p>Calidad, elegancia y modernidad para tu hogar o negocio.</p>
+</section>
+
+<section id="galeria" class="gallery">
+<h2>Proyectos Realizados</h2>
+
+<div class="album-grid">
+<div class="album"><img src="img/canceles/1.jpg"><span>Canceles</span></div>
+<div class="album"><img src="img/ventanas/1.jpg"><span>Ventanas</span></div>
+<div class="album"><img src="img/fachadas/1.jpg"><span>Fachadas</span></div>
+<div class="album"><img src="img/puertas/1.jpg"><span>Puertas</span></div>
+</div>
+</section>
+
+<section id="contacto" class="contact">
+<h2>Solicita tu Cotización</h2>
+<form>
+<input type="text" placeholder="Nombre" required>
+<input type="email" placeholder="Correo" required>
+<textarea placeholder="Describe tu proyecto" required></textarea>
+<button type="submit">Enviar Cotización</button>
+</form>
+</section>
+
+</style>
+<section id="ubicacion" class="ubicacion">
+<div class="glass-card">
+<h2>📍 Nuestra Ubicación</h2>
+<p>San Mateo Atenco, Estado de México</p>
+<div class="map-wrapper">
+<iframe src="https://www.google.com/maps?q=Av.%20Lic.%20Benito%20Juárez%20606,%20San%20Lucas,%2052104%20San%20Mateo%20Atenco,%20Méx.&output=embed"></iframe>
+<a href="https://www.google.com/maps/dir/?api=1&destination=Av.%20Lic.%20Benito%20Juárez%20606,%20San%20Lucas,%2052104%20San%20Mateo%20Atenco,%20Méx."
+target="_blank" class="btn-directions">Cómo llegar</a>
+</div>
+</div>
+</section>
+
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="https://wa.me/7227090014?text=Hola,%20me%20interesa%20una%20cotización"
+   class="whatsapp-float"
+   target="_blank">
+   <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white" viewBox="0 0 24 24">
+     <path d="M20.52 3.48A11.87 11.87 0 0012.04 0C5.41 0 .06 5.35.06 11.98c0 2.11.55 4.17 1.59 6l-1.69 6.19 6.34-1.66a11.94 11.94 0 005.74 1.47h.01c6.63 0 11.98-5.35 11.98-11.98a11.9 11.9 0 00-3.51-8.52zM12.05 21.5h-.01a9.43 9.43 0 01-4.8-1.33l-.34-.2-3.76.99 1-3.66-.22-.38a9.43 9.43 0 01-1.44-5.02c0-5.2 4.24-9.43 9.45-9.43 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 012.77 6.67c0 5.2-4.24 9.44-9.45 9.44zm5.16-7.07c-.28-.14-1.66-.82-1.92-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.9 1.09-.17.19-.33.21-.61.07-.28-.14-1.19-.44-2.26-1.4-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.17.19-.28.28-.47.09-.19.05-.36-.02-.5-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.47-.64-.48l-.55-.01c-.19 0-.5.07-.76.36-.26.28-1 1-1 2.43s1.03 2.81 1.17 3c.14.19 2.02 3.09 4.9 4.34.69.3 1.22.48 1.64.61.69.22 1.32.19 1.82.11.56-.08 1.66-.68 1.9-1.33.23-.64.23-1.19.16-1.33-.07-.14-.26-.21-.54-.35z"/>
+   </svg>
+</a>
+<style>
+.whatsapp-float{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+background:linear-gradient(145deg,#25D366,#128C7E);
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+cursor:pointer;
+transition:0.4s ease;
+animation:pulse 2s infinite;
+z-index:3000;
+}
+
+.whatsapp-float:hover{
+transform:scale(1.1);
+box-shadow:0 15px 35px rgba(0,0,0,0.35);
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(37,211,102,0.6);}
+70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}
+100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+</style>
+<script>
+
+/* Animación al hacer scroll */
+const reveals = document.querySelectorAll(".gallery, .contact, .ubicacion");
+
+function revealOnScroll(){
+const windowHeight = window.innerHeight;
+reveals.forEach(section=>{
+const elementTop = section.getBoundingClientRect().top;
+if(elementTop < windowHeight - 100){
+section.classList.add("reveal","active");
+}
+});
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+
+</script>
+</body>
+</html>
